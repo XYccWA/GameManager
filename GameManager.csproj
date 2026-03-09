@@ -4,10 +4,9 @@
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net6.0-windows</TargetFramework>
 		<UseWPF>true</UseWPF>
-		<UseWindowsForms>true</UseWindowsForms>
 		<Nullable>enable</Nullable>
-		<AssemblyName>游戏管理器</AssemblyName>
-		<ApplicationIcon>Assets/app_icon.ico</ApplicationIcon>
+		<UseWindowsForms>false</UseWindowsForms>
+		<ImplicitUsings>disable</ImplicitUsings>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -15,9 +14,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Resource Include="Resources\**">
+		<Resource Include="Resources\default_game_icon.png">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Resource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Models\" />
+		<Folder Include="Helpers\" />
+		<Folder Include="Converters\" />
+		<Folder Include="Windows\" />
 	</ItemGroup>
 
 </Project>

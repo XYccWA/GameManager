@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using System.IO;
 using System.Runtime.CompilerServices;
 
 namespace GameManager.Models
@@ -12,17 +11,6 @@ namespace GameManager.Models
         private string _iconPath;
         private DateTime _dateAdded;
         private bool _autoExtractIcon;
-        private string _category;
-        private string _description;
-        private int _launchCount;
-        private DateTime? _lastLaunched;
-
-        public GameItem()
-        {
-            _dateAdded = DateTime.Now;
-            _autoExtractIcon = true;
-            _launchCount = 0;
-        }
 
         public string DisplayName
         {
@@ -42,8 +30,6 @@ namespace GameManager.Models
                 _filePath = value;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(IsFileExists));
-                OnPropertyChanged(nameof(FileExtension));
-                OnPropertyChanged(nameof(FileName));
             }
         }
 
@@ -64,7 +50,6 @@ namespace GameManager.Models
             {
                 _dateAdded = value;
                 OnPropertyChanged();
-                OnPropertyChanged(nameof(DateAddedFormatted));
             }
         }
 
@@ -78,65 +63,16 @@ namespace GameManager.Models
             }
         }
 
-        public string Category
+        public bool IsFileExists
         {
-            get { return _category; }
-            set
-            {
-                _category = value;
-                OnPropertyChanged();
-            }
+            get { return !string.IsNullOrEmpty(_filePath) && System.IO.File.Exists(_filePath); }
         }
-
-        public string Description
-        {
-            get { return _description; }
-            set
-            {
-                _description = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public int LaunchCount
-        {
-            get { return _launchCount; }
-            set
-            {
-                _launchCount = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public DateTime? LastLaunched
-        {
-            get { return _lastLaunched; }
-            set
-            {
-                _lastLaunched = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(LastLaunchedFormatted));
-            }
-        }
-
-        // 计算属性
-        public bool IsFileExists => !string.IsNullOrEmpty(_filePath) && File.Exists(_filePath);
-
-        public string FileExtension => !string.IsNullOrEmpty(_filePath) ?
-            Path.GetExtension(_filePath).ToUpper() : string.Empty;
-
-        public string FileName => !string.IsNullOrEmpty(_filePath) ?
-            Path.GetFileName(_filePath) : string.Empty;
-
-        public string DateAddedFormatted => _dateAdded.ToString("yyyy-MM-dd HH:mm");
-
-        public string LastLaunchedFormatted => _lastLaunched?.ToString("yyyy-MM-dd HH:mm") ?? "从未启动";
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
 
         public object Clone()
@@ -147,18 +83,8 @@ namespace GameManager.Models
                 FilePath = this.FilePath,
                 IconPath = this.IconPath,
                 DateAdded = this.DateAdded,
-                AutoExtractIcon = this.AutoExtractIcon,
-                Category = this.Category,
-                Description = this.Description,
-                LaunchCount = this.LaunchCount,
-                LastLaunched = this.LastLaunched
+                AutoExtractIcon = this.AutoExtractIcon
             };
-        }
-
-        public void RecordLaunch()
-        {
-            LaunchCount++;
-            LastLaunched = DateTime.Now;
         }
     }
 }
